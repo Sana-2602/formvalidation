@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Admin Dashboard</h2>
+    <h3>Total Registrations: <span id="count">0</span></h3>
+
+    <div id="userList"></div>
+</div>
+
+<script>
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    document.getElementById("count").innerText = users.length;
+
+    let list = document.getElementById("userList");
+    users.forEach((user, index) => {
+        list.innerHTML += `
+            <div class="user-card">
+                <strong>${index + 1}. ${user.name}</strong><br>
+                ${user.email}
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
